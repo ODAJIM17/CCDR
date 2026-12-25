@@ -16,7 +16,8 @@ namespace CCDR.Backend.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "VARCHAR(50)", nullable: false)
+                    Name = table.Column<string>(type: "VARCHAR(50)", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -29,11 +30,26 @@ namespace CCDR.Backend.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "VARCHAR(50)", nullable: false)
+                    Name = table.Column<string>(type: "VARCHAR(50)", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_CodeActions", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CodeTypes",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "VARCHAR(30)", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CodeTypes", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -42,7 +58,8 @@ namespace CCDR.Backend.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "VARCHAR(55)", nullable: false)
+                    Name = table.Column<string>(type: "VARCHAR(55)", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -55,7 +72,8 @@ namespace CCDR.Backend.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "VARCHAR(5)", nullable: false)
+                    Name = table.Column<string>(type: "VARCHAR(5)", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -71,6 +89,12 @@ namespace CCDR.Backend.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_CodeActions_Name",
                 table: "CodeActions",
+                column: "Name",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CodeTypes_Name",
+                table: "CodeTypes",
                 column: "Name",
                 unique: true);
 
@@ -95,6 +119,9 @@ namespace CCDR.Backend.Migrations
 
             migrationBuilder.DropTable(
                 name: "CodeActions");
+
+            migrationBuilder.DropTable(
+                name: "CodeTypes");
 
             migrationBuilder.DropTable(
                 name: "FieldTypes");

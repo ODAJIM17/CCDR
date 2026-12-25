@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CCDR.Backend.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20261225191254_AddIsActiveToEntities")]
-    partial class AddIsActiveToEntities
+    [Migration("20261225213722_InitialDB")]
+    partial class InitialDB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -68,6 +68,29 @@ namespace CCDR.Backend.Migrations
                         .IsUnique();
 
                     b.ToTable("CodeActions");
+                });
+
+            modelBuilder.Entity("CCDR.Share.Entities.CodeType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("CodeTypes");
                 });
 
             modelBuilder.Entity("CCDR.Share.Entities.FieldType", b =>

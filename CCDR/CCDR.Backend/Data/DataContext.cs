@@ -9,14 +9,13 @@ namespace CCDR.Backend.Data
     {
         public DataContext(DbContextOptions<DataContext> options) : base(options)
         {
-
         }
 
         public DbSet<Zone> Zones { get; set; }
         public DbSet<CaseType> CaseTypes { get; set; }
         public DbSet<CodeAction> CodeActions { get; set; }
         public DbSet<FieldType> FieldTypes { get; set; }
-       
+        public DbSet<CodeType> CodeTypes { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -25,6 +24,7 @@ namespace CCDR.Backend.Data
             modelBuilder.Entity<CaseType>().HasIndex(x => x.Name).IsUnique();
             modelBuilder.Entity<CodeAction>().HasIndex(x => x.Name).IsUnique();
             modelBuilder.Entity<FieldType>().HasIndex(x => x.Name).IsUnique();
+            modelBuilder.Entity<CodeType>().HasIndex(x => x.Name).IsUnique();
         }
     }
 }

@@ -67,6 +67,29 @@ namespace CCDR.Backend.Migrations
                     b.ToTable("CodeActions");
                 });
 
+            modelBuilder.Entity("CCDR.Share.Entities.CodeType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("CodeTypes");
+                });
+
             modelBuilder.Entity("CCDR.Share.Entities.FieldType", b =>
                 {
                     b.Property<int>("Id")
