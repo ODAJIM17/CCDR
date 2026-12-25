@@ -12,5 +12,7 @@ namespace CCDR.Share.Entities
         [Display(Name = "Zone")]
         [Column(TypeName = "VARCHAR(5)")]
         public string Name { get; set; } = null!;
+
+        public bool IsActive { get; set; }
     }
 }
